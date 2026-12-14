@@ -1,9 +1,9 @@
 import { extractPdf } from "../src/services/pdfExtraction.service.js";
+import { removeRepeatedLines } from "../src/services/cleaning.service.js";
 import { chunkPages } from "../src/services/chunking.service.js";
-
 const pages = await extractPdf(process.argv[2]);
-const chunks = chunkPages(pages);
+const cleaned = removeRepeatedLines(pages);
+const chunks = chunkPages(cleaned);
 
+cleaned.forEach((p) => console.log(p.pageNumber, "|", p.text.split("\n").slice(0, 3).join(" ")));
 console.log("Total chunks:", chunks.length);
-console.log("Page 2 chunks:", chunks.filter((c) => c.pageNumber === 2).length);
-console.log("Longest chunk:", Math.max(...chunks.map((c) => c.text.length)));

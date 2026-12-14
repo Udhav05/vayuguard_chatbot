@@ -21,8 +21,8 @@ export function cosineSimilarity(a, b) {
 
 
 
-export async function retrieve(question, k=3){
-   const text = await readFile(KNOWLEDGE_PATH, "utf-8");
+export async function retrieve(question, k=3, knowledegepath = KNOWLEDGE_PATH){
+   const text = await readFile( knowledegepath, "utf-8");
 
    const records = JSON.parse(text);
    const queryVector = await embedText("search_query: " + question)

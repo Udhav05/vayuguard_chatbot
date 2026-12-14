@@ -8,6 +8,9 @@ export function chunkPages(pages) {
     let index = 0;
     let current = "";
 
+
+     const title = page.text.split("\n").slice(0, 3).join(" ")
+
     for (const line of lines) {
       
       if (current !== "" && current.length + line.length > MAX_CHARS) {
@@ -15,6 +18,7 @@ export function chunkPages(pages) {
           pageNumber: page.pageNumber,
           chunkIndex: index,
           text: current,
+          title: title
         });
         index++;
         current = ""; 
@@ -28,6 +32,7 @@ export function chunkPages(pages) {
         pageNumber: page.pageNumber,
         chunkIndex: index,
         text: current,
+        title : title
       });
     }
   }
