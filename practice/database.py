@@ -10,7 +10,9 @@ CREATE TABLE documents (
     uploaded_by   TEXT,
     status        TEXT NOT NULL DEFAULT 'uploaded',
     error_message TEXT,
-    created_at    TEXT DEFAULT CURRENT_TIMESTAMP
+    created_at    TEXT DEFAULT CURRENT_TIMESTAMP,
+    doc_type      TEXT,
+    version       TEXT
 )
 """)
 
@@ -27,6 +29,27 @@ conn.execute("""
     FOREIGN KEY (document_id) REFERENCES documents(id) ON DELETE CASCADE
     )
     """)
+
+
+
+
+conn.execute("""
+CREATE TABLE products (
+    id     INTEGER PRIMARY KEY,
+    name   TEXT NOT NULL UNIQUE,
+    series TEXT
+)
+""")
+
+conn.execute("""
+CREATE TABLE document_products (
+    document_id INTEGER NOT NULL,
+    product_id  INTEGER NOT NULL,
+    PRIMARY KEY (document_id, product_id),
+    FOREIGN KEY (document_id) REFERENCES documents(id) ON DELETE CASCADE,
+    FOREIGN KEY (product_id)  REFERENCES products(id)  ON DELETE CASCADE
+)
+""")
 
 conn.commit()
 conn.close()
