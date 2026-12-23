@@ -1,6 +1,7 @@
+*.db
+data/
+uploads/
 node_modules/
 .env
-uploads/
-data/
-extract-result.json
-page2.txt
+.venv/
+__pycache__/
