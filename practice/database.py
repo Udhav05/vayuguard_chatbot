@@ -51,6 +51,35 @@ CREATE TABLE document_products (
 )
 """)
 
+conn.execute("""
+CREATE TABLE specs (
+    id           INTEGER PRIMARY KEY,
+    document_id  INTEGER NOT NULL,
+    product_id   INTEGER NOT NULL,
+    page_number  INTEGER NOT NULL,
+    spec_name    TEXT NOT NULL,
+    value_text   TEXT,
+    value_number REAL,
+    unit         TEXT,
+    FOREIGN KEY (document_id) REFERENCES documents(id) ON DELETE CASCADE,
+    FOREIGN KEY (product_id)  REFERENCES products(id)  ON DELETE CASCADE
+    """
+
+)
+
+SPEC_ALIASES = {
+    "cadr": "cadr",
+    "clean air delivery rate": "cadr",
+    "noise": "noise_level",
+    "noise level": "noise_level",
+    "power": "power_consumption",
+    "power consumption": "power_consumption",
+}
+
+def normalize_spec_name(raw):
+    key = raw.strip().lower()
+    return SPEC_ALIASES.get(key, key)
+
 conn.commit()
 conn.close()
 
