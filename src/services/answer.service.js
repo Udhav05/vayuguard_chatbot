@@ -10,23 +10,20 @@ const SYSTEM_MESSAGE = `Answer ONLY using the context below. If the context does
 export async function answerQuestion(question, knowledgePath) {
   const results = await retrieve(question, 3, knowledgePath);
 
-  // 1. Gate first: nothing relevant found, so the LLM is never called
   if (results.length === 0 || results[0].score < MIN_SCORE) {
     return { answer: "I couldn't find that in the catalogue.", sources: [] };
   }
 
-  // 2. Cite only pages close to the top score
   const top = results[0].score;
   const relevant = results.filter((r) => r.score >= top - CITATION_MARGIN);
 
-  // 3. Build the context from all retrieved chunks
   const context = results
     .map((r) => "[Page " + r.pageNumber + "] " + r.text)
     .join("\n\n");
 
   const userMessage = "Context:\n" + context + "\n\nQuestion: " + question;
+  console.log("CONTEXT:\n", context);
 
-  // 4. Ask the model
   const response = await fetch(CHAT_URL, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -38,6 +35,7 @@ export async function answerQuestion(question, knowledgePath) {
       ],
       stream: false,
       keep_alive: "30m",
+      options: { temperature: 0 },
     }),
   });
 
@@ -49,11 +47,9 @@ export async function answerQuestion(question, knowledgePath) {
   const data = await response.json();
   const answer = data.message.content;
 
-  // 5. A refusal from the model must not show sources
   if (answer.toLowerCase().includes("couldn't find that")) {
     return { answer, sources: [] };
   }
-
-  const sources = [...new Set(relevant.map((r) => r.pageNumber))];
+  const sources = [results[0].pageNumber];
   return { answer, sources };
 }

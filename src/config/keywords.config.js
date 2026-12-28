@@ -1,5 +1,5 @@
 export const STOP_WORDS = new Set([
-    "what", "how", "when", "the", "does", "then", "which", "much", "where"
+    "what", "how", "when", "the", "does", "then", "which", "much", "where","add", "install", "unit", "system"
 ])
 
 export const  ALIASES = {
