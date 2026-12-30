@@ -15,6 +15,9 @@ const rows = [
   { q: "Who are you?", file: KNOWLEDGE, expected: "refuse" },
   { q: "When did the world war begin?", file: KNOWLEDGE, expected: "refuse" },
   { q: "What is the price of the Hybrid Central Air Cleaner?", file: KNOWLEDGE, expected: "refuse" },
+
+  // Uploaded document: REPLACE the question and page after checking Vayu-FXA.pdf
+{ q: "What is the airflow of the Vayu-X-FA fresh air treatment unit?", file: KNOWLEDGE, expected: [1] },
 ];
 
 function isRefusal(result) {

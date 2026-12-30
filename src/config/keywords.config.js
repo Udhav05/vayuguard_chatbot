@@ -6,5 +6,7 @@ export const  ALIASES = {
     "CLEAN AIR DELIVER RATE" : "CADR",
     "HCAC" : "Hybrid central air cleaner",
     "CADR" : "clean air deliver rate",
-    "Hybrid central air cleaner" : "HCAC"
+    "Hybrid central air cleaner" : "HCAC",
+    "airflow": "cfm",
+    "vayu-fxa": "vayu-x-fa",
 }
